@@ -207,7 +207,7 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
 <aside class="xs-strip" aria-label="bWalletX"><a href="https://bwalletx.com"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="xs-sg" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient></defs><path fill="url(#xs-sg)" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span>Part of <b>bWalletX</b></span><span class="xs-go" aria-hidden="true">&rarr;</span></a></aside>
 <main>
 <section class="xs-top" aria-labelledby="xs-h1">
-  <video id="xs-hv" poster="/v/kabukicho-wolf.jpg" muted loop playsinline preload="metadata" aria-hidden="true"><source src="/v/kabukicho-wolf.mp4" type="video/mp4"></video>
+  <video id="xs-hv" poster="/v/cartel-305-night-posse-cut.jpg" muted playsinline preload="metadata" aria-hidden="true" src="/v/hero-cartel-305-night.mp4"></video>
   <header class="xs-wrap xs-nav"><a class="xs-brand" href="/" aria-label="bVideoX home"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Video</span><i>X</i></span></a><nav class="xs-links" aria-label="Main"><a href="/browse">Browse</a><a class="xs-hs" href="#shelf">Videos</a><a class="xs-hs" href="#creators">For creators</a><span data-bwx></span></nav></header>
   <div class="xs-wrap xs-in"><h1 class="xs-h1" id="xs-h1"><svg class="xs-hb" viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span class="xs-sr">b</span><span class="xs-nm rx-g">VideoX</span></h1><p class="xs-lede">Free previews from creators who keep their videos in their own wallets.</p><div class="xs-ctas"><a class="xs-btn xs-ghost" href="/browse">Browse</a><a class="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a></div></div>
   <div class="rx-ghost" aria-hidden="true">VIDEOX</div><div class="rx-tx" aria-hidden="true"></div><button class="xs-snd" id="xs-snd" type="button" aria-pressed="false">&#9834; Sound on</button>
@@ -270,7 +270,7 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
 </section>
 </main>
 
-<footer class="wrap">bVideoX · <a href="https://bwalletx.com/b-family">part of the bWalletX family</a> · <a href="https://bmintx.com/flick-off">FLICK OFF</a> · <a href="https://bwalletx.com/get">Get bWalletX</a> · Previews: NPGX, NPG RED, TERRORNODE (our own releases) · <a href="/thumbs/CREDITS.json">Image credits</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+<footer class="wrap">bVideoX · <a href="https://bwalletx.com/b-family">part of the bWalletX family</a> · <a href="https://bmintx.com/flick-off">FLICK OFF</a> · <a href="https://bwalletx.com/get">Get bWalletX</a> · Previews: NPGX, NPG RED, TERRORNODE, Scammers Cartel (our own releases) · <a href="/thumbs/CREDITS.json">Image credits</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
 <script src="https://connect.bwalletx.com/v0.9/connect.js" crossorigin="anonymous"></script>
 <script src="/connect-backup.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1" crossorigin="anonymous"></script>
@@ -284,8 +284,10 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
   const R = (id, t) => ({ id: 'red-' + id, t, by: 'NPG RED', note: 'Scene', snd: false });
   const D = (id, t) => ({ id: id + '-demo', t, by: 'NPGX — music video demo', note: 'Demo · preview', snd: true, demo: true });
   const DEMOS = [D('tokyo-gutter-queen', 'Tokyo Gutter Queen'), D('underground-empress', 'Underground Empress'), D('razor-kisses', 'Razor Kisses')];
-  const FEATURED = [...DEMOS, X('kabukicho-wolf'), X('electric-geisha'), X('gasoline-heart'), R('battle-scene-2', 'Battle in the Streets'), X('concrete-sakura'), X('last-train-to-nowhere'), X('dead-idols'), R('climax-battle-1', 'The Climax'), X('underground-empress'), X('neon-blood-riot')];
-  const SHELF = [X('akihabara-fury'), X('blade-girl'), X('chrome-fist'), X('harajuku-chainsaw'), X('roppongi-warzone'), X('shibuya-mosh-pit'), X('shinobi-girls'), X('tokaido-reload'), X('tokyo-gutter-queen'), X('black-rose'), X('molotov-kiss'), R('battle-scene-1', 'The Machine'), R('battle-scene-3', 'City Under Watch'), R('battle-scene-4', 'Skyline Raid')];
+  const C = (id, t) => ({ id: 'cartel-' + id, t, by: 'Scammers Cartel', note: 'Music video · preview', snd: true });
+  const CARTEL = [C('305-night-posse-cut', '305 Night (Posse Cut)'), C('rug-pull', 'Rug Pull'), C('two-players', 'Two Players'), C('proof-of-work', 'Proof of Work'), C('sandwich-technique', 'Sandwich Technique'), C('the-anthem', 'The Anthem')];
+  const FEATURED = [CARTEL[0], DEMOS[0], CARTEL[1], CARTEL[2], DEMOS[1], CARTEL[3], X('kabukicho-wolf'), CARTEL[4], DEMOS[2], CARTEL[5], X('electric-geisha'), R('battle-scene-2', 'Battle in the Streets')];
+  const SHELF = [X('gasoline-heart'), X('concrete-sakura'), X('last-train-to-nowhere'), X('dead-idols'), X('underground-empress'), X('neon-blood-riot'), R('climax-battle-1', 'The Climax'), X('akihabara-fury'), X('blade-girl'), X('chrome-fist'), X('harajuku-chainsaw'), X('roppongi-warzone'), X('shibuya-mosh-pit'), X('shinobi-girls'), X('tokaido-reload'), X('tokyo-gutter-queen'), X('black-rose'), X('molotov-kiss'), R('battle-scene-1', 'The Machine'), R('battle-scene-3', 'City Under Watch'), R('battle-scene-4', 'Skyline Raid')];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   // coverflow
@@ -380,18 +382,24 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
 
   // channel rows
   const ROWS = [
+    { n: 'Scammers Cartel', p: 'Six music videos from their first album, Battle Arena.', link: ['https://scammerscartel.com/music-videos', 'Watch them in full'], imgs: ['cartel-305-night-posse-cut', 'cartel-rug-pull', 'cartel-two-players', 'cartel-proof-of-work'] },
     { n: 'NPGX · Music video demos', p: 'Demo · 60-second previews. Not finished, pointing the right direction.', imgs: DEMOS.map((d) => d.id), demo: true },
     { n: 'NPGX', p: 'Title sequences from the NPGX music-video series.', imgs: ['kabukicho-wolf', 'electric-geisha', 'dead-idols', 'shinobi-girls'] },
     { n: 'NPG RED', p: 'Scenes from Ninja Punk Girls RED, drawn in black, white and red.', imgs: ['red-battle-scene-2', 'red-climax-battle-1', 'red-battle-scene-3', 'red-battle-scene-1'] },
     { n: 'TERRORNODE', p: 'Stills from the TERRORNODE world. Previews to follow.', imgs: ['terrornode-still-2', 'terrornode-still-3'] },
   ];
-  document.getElementById('rows').innerHTML = ROWS.map((r) => `<div class="row"><div><h3>${esc(r.n)}${r.demo ? ' <span class="demo-tag">Demo</span>' : ''}</h3><p>${esc(r.p)}</p></div><div class="thumbs">${r.imgs.map((i) => `<img src="/v/${i}.jpg" alt="" loading="lazy">`).join('')}</div></div>`).join('');
+  document.getElementById('rows').innerHTML = ROWS.map((r) => `<div class="row"><div><h3>${esc(r.n)}${r.demo ? ' <span class="demo-tag">Demo</span>' : ''}</h3><p>${esc(r.p)}${r.link ? ` <a href="${r.link[0]}">${esc(r.link[1])}</a>` : ''}</p></div><div class="thumbs">${r.imgs.map((i) => `<img src="/v/${i}.jpg" alt="" loading="lazy">`).join('')}</div></div>`).join('');
 })();
 </script>
 <script>
 (() => { // hero sound: off until the visitor asks; the press is the gesture that lets sound play
   const v = document.getElementById('xs-hv'), b = document.getElementById('xs-snd');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {}); // reduced motion: poster only
+  const CLIPS = ['hero-cartel-305-night', 'red-battle-scene-2', 'hero-cartel-proof-of-work', 'hero-cartel-sandwich-technique', 'red-climax-battle-1', 'hero-cartel-the-anthem']; // no titles in them: the page's own name is on top
+  let at = 0;
+  const next = () => { at = (at + 1) % CLIPS.length; v.src = `/v/${CLIPS[at]}.mp4`; v.play().catch(() => {}); };
+  v.addEventListener('ended', next);
+  // Reduced motion: the poster only. Otherwise it plays only while it can be seen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.1 }).observe(v);
   b.onclick = () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); b.setAttribute('aria-pressed', String(!v.muted)); b.innerHTML = v.muted ? '&#9834; Sound on' : '&#9834; Sound off'; };
 })();
 </script>
