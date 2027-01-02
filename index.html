@@ -218,6 +218,7 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
   <div class="cf-nav">
     <button class="arrow" id="prev" aria-label="Previous video">&larr;</button>
     <div class="dots" id="dots" role="group" aria-label="Choose a video"></div>
+    <button class="arrow" id="pause" type="button" style="font-size:12px" aria-label="Pause the carousel" aria-pressed="false">&#10074;&#10074;</button>
     <button class="arrow" id="next" aria-label="Next video">&rarr;</button>
   </div>
   <p class="small" style="margin:10px 16px 0">Previews play muted. Tap <b>Sound</b> to listen.</p>
@@ -325,6 +326,20 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
     play(cards[cur], FEATURED[cur]);
   }
   const go = (i) => { cur = (i + cards.length) % cards.length; layout(); };
+  // Turns by itself (owner, 2 Jan 2027): every 8s, so each clip gets seen. Never while the sound is on. Waits 12s after any
+  // touch, click or key; stops on hover, keyboard focus, off screen and for reduced motion.
+  const box = cf.parentNode;
+  let hold = 0, seen = false, over = false, paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pb = document.getElementById('pause');
+  if (paused) pb.style.display = 'none';
+  pb.onclick = () => { paused = !paused; pb.setAttribute('aria-pressed', String(paused)); pb.setAttribute('aria-label', paused ? 'Play the carousel' : 'Pause the carousel'); pb.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;'; };
+  ['pointerdown', 'keydown', 'wheel', 'click'].forEach((n) => box.addEventListener(n, () => { hold = Date.now() + 12000; }, { passive: true }));
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+  box.addEventListener('pointerleave', () => { over = false; });
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(cf);
+  setInterval(() => {
+    if (!paused && seen && !sound && !over && !document.hidden && Date.now() > hold && !box.querySelector(':focus-visible')) go(cur + 1);
+  }, 8000);
   document.getElementById('prev').onclick = () => go(cur - 1);
   document.getElementById('next').onclick = () => go(cur + 1);
   [...dots.children].forEach((b, i) => (b.onclick = () => go(i)));
