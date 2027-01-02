@@ -130,6 +130,35 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
 @media(max-width:700px){.rx-ghost,.rx-tx,.rx-lb,.rx-eq{display:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Giant-b hero (owner, 2 Jan 2027: the bWriterX format, keeping the film behind it and the carousel below).
+   Same shape for bMoviesX, bMusicX, bMintX and bChatX: set --gb (the service colour) and --gbg (the name's gradient). */
+.gb{--gb:#FF6A13;--gbg:linear-gradient(100deg,#FF6A13 18%,#ffb98a 68%,#fff);min-height:0}
+.gb::before{background:linear-gradient(180deg,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 22%),linear-gradient(0deg,#000 0,rgba(0,0,0,0) 30%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%)}
+.gb .xs-nav{max-width:1240px;padding:0 24px}.gb .xs-links>a{color:#fff}
+.gb .gb-in{display:grid;grid-template-columns:minmax(0,1fr) 480px;gap:36px;align-items:center;max-width:1240px;margin:0 auto;padding:56px 24px 88px;position:relative;z-index:2;width:100%;box-sizing:border-box}
+.gb .xs-h1{display:flex;align-items:baseline;font-size:clamp(76px,10.8vw,148px);line-height:.86;letter-spacing:-.055em!important;white-space:nowrap;margin:0}
+.gb .xs-h1 .xs-hb{height:1.07em;width:auto;flex:none;margin:0 .03em 0 0;translate:0 .1em;color:var(--gb)}
+.gb .xs-h1 .rx-g{background:var(--gbg);-webkit-background-clip:text;background-clip:text;filter:none;padding:0 .06em .16em 0;margin-bottom:-.16em}
+.gb .gb-line{margin:36px 0 0;font:700 clamp(32px,3.6vw,46px)/1.04 var(--xs-hf);letter-spacing:-.04em;color:#fff}
+.gb .xs-lede{margin:16px 0 26px;max-width:450px}
+.gb-b{position:absolute;z-index:-1;left:calc(50% + 110px);top:-70px;color:var(--gb);pointer-events:none}
+.gb-b svg{display:block;height:900px;width:auto}
+/* The carousel sits on the b, in place of a card, so no film appears twice (owner, 2 Jan 2027). */
+.gb .gb-cf{align-self:center;min-width:0;text-align:center}
+.gb .gb-cf .cf{height:300px;margin:0;overflow:visible}
+.gb .gb-cf .cf-card{width:min(460px,84vw)}
+.gb .gb-cf #pause{font-size:11px}.gb .gb-cf #pause[hidden]{display:none}.gb .gb-cf .dots{flex-wrap:nowrap}.gb .gb-cf .dots button{width:14px}
+.gb .gb-cf .cf-nav{position:relative;z-index:2;display:inline-flex;margin:14px auto 0;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.78)}
+@media (max-width:1020px){
+  .gb .gb-in{grid-template-columns:minmax(0,1fr);gap:0;padding:32px 16px 44px}
+  .gb .xs-h1{font-size:clamp(56px,19.6vw,168px)}
+  .gb .gb-line{margin-top:26px}
+  .gb-b{display:none}.gb .xs-nav{padding:0 16px}
+  .gb .gb-cf{margin-top:40px}
+}
+@media (max-width:640px){.gb .gb-cf .cf{height:calc(84vw * 9 / 16 + 12px)}.gb .gb-cf .cf-nav{gap:6px}.gb .gb-cf .dots button{width:9px}.gb .gb-cf .dots{max-width:none}.gb .xs-btn{flex:1 1 calc(50% - 5px);padding:0 12px}.gb .xs-gold{flex-basis:100%}.gb .xs-snd{top:auto;bottom:auto;position:static;order:3;align-self:flex-end;margin:0 16px 20px}}
+</style>
 </head>
 <body>
 <style>
@@ -206,24 +235,20 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
 </style>
 <aside class="xs-strip" aria-label="bWalletX"><a href="https://bwalletx.com"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="xs-sg" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient></defs><path fill="url(#xs-sg)" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span>Part of <b>bWalletX</b></span><span class="xs-go" aria-hidden="true">&rarr;</span></a></aside>
 <main>
-<section class="xs-top" aria-labelledby="xs-h1">
+<section class="xs-top gb" aria-labelledby="xs-h1">
   <video id="xs-hv" poster="/v/cartel-305-night-posse-cut.jpg" muted playsinline preload="metadata" aria-hidden="true" src="/v/hero-cartel-305-night.mp4"></video>
   <header class="xs-wrap xs-nav"><a class="xs-brand" href="/" aria-label="bVideoX home"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Video</span><i>X</i></span></a><nav class="xs-links" aria-label="Main"><a href="/browse">Browse</a><a class="xs-hs" href="#shelf">Videos</a><a class="xs-hs" href="#creators">For creators</a><span data-bwx></span></nav></header>
-  <div class="xs-wrap xs-in"><h1 class="xs-h1" id="xs-h1"><svg class="xs-hb" viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span class="xs-sr">b</span><span class="xs-nm rx-g">VideoX</span></h1><p class="xs-lede">Free previews from creators who keep their videos in their own wallets.</p><div class="xs-ctas"><a class="xs-btn xs-ghost" href="/browse">Browse</a><a class="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a></div></div>
-  <div class="rx-ghost" aria-hidden="true">VIDEOX</div><div class="rx-tx" aria-hidden="true"></div><button class="xs-snd" id="xs-snd" type="button" aria-pressed="false">&#9834; Sound on</button>
-</section>
-<section class="hero xs-cfs" aria-label="Featured videos">
-  <p class="xs-kick">Featured &middot; swipe</p>
-  <div class="cf" id="cf" role="region" aria-roledescription="carousel" aria-label="Featured videos"></div>
+  <div class="gb-b" aria-hidden="true"><svg viewBox="27 12 66 93"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg></div>
+  <div class="gb-in"><div><h1 class="xs-h1" id="xs-h1"><svg class="xs-hb" viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg><span class="xs-sr">b</span><span class="xs-nm rx-g">VideoX</span></h1><p class="gb-line">Scammers Cartel.<br>The cartoons.</p><p class="xs-lede">Six music videos from Scam City. Free previews, from creators who keep their videos in their own wallets.</p><div class="xs-ctas"><a class="xs-btn xs-ghost" href="/browse">Browse</a><a class="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a></div></div>
+  <div class="gb-cf"><div class="cf" id="cf" role="region" aria-roledescription="carousel" aria-label="Featured videos"></div>
   <div class="cf-nav">
     <button class="arrow" id="prev" aria-label="Previous video">&larr;</button>
     <div class="dots" id="dots" role="group" aria-label="Choose a video"></div>
     <button class="arrow" id="pause" type="button" style="font-size:12px" aria-label="Pause the carousel" aria-pressed="false">&#10074;&#10074;</button>
     <button class="arrow" id="next" aria-label="Next video">&rarr;</button>
-  </div>
-  <p class="small" style="margin:10px 16px 0">Previews play muted. Tap <b>Sound</b> to listen.</p>
+  </div></div></div>
+  <button class="xs-snd" id="xs-snd" type="button" aria-pressed="false">&#9834; Sound on</button>
 </section>
-
 <!-- Offers shelf. Hidden: CEO ruling 2 Nov 2026 (s.755/s.21), until /api/offers drops stake offers publicly. The section stays hidden: OFFERS_SHELF_ON below is false. -->
 <section class="ofr" id="offers" aria-labelledby="ofr-h" data-feed="https://www.bchatx.com/api/offers?market=video&amp;status=open&amp;source=bvideox" hidden>
   <div class="wrap">
@@ -287,8 +312,8 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
   const DEMOS = [D('tokyo-gutter-queen', 'Tokyo Gutter Queen'), D('underground-empress', 'Underground Empress'), D('razor-kisses', 'Razor Kisses')];
   const C = (id, t) => ({ id: 'cartel-' + id, t, by: 'Scammers Cartel', note: 'Music video · preview', snd: true });
   const CARTEL = [C('305-night-posse-cut', '305 Night (Posse Cut)'), C('rug-pull', 'Rug Pull'), C('two-players', 'Two Players'), C('proof-of-work', 'Proof of Work'), C('sandwich-technique', 'Sandwich Technique'), C('the-anthem', 'The Anthem')];
-  const FEATURED = [CARTEL[0], DEMOS[0], CARTEL[1], CARTEL[2], DEMOS[1], CARTEL[3], X('kabukicho-wolf'), CARTEL[4], DEMOS[2], CARTEL[5], X('electric-geisha'), R('battle-scene-2', 'Battle in the Streets')];
-  const SHELF = [X('gasoline-heart'), X('concrete-sakura'), X('last-train-to-nowhere'), X('dead-idols'), X('underground-empress'), X('neon-blood-riot'), R('climax-battle-1', 'The Climax'), X('akihabara-fury'), X('blade-girl'), X('chrome-fist'), X('harajuku-chainsaw'), X('roppongi-warzone'), X('shibuya-mosh-pit'), X('shinobi-girls'), X('tokaido-reload'), X('tokyo-gutter-queen'), X('black-rose'), X('molotov-kiss'), R('battle-scene-1', 'The Machine'), R('battle-scene-3', 'City Under Watch'), R('battle-scene-4', 'Skyline Raid')];
+  const FEATURED = CARTEL; // the Scammers Cartel cartoons lead the page (owner, 2 Jan 2027)
+  const SHELF = [...DEMOS, X('kabukicho-wolf'), X('electric-geisha'), R('battle-scene-2', 'Battle in the Streets'), X('gasoline-heart'), X('concrete-sakura'), X('last-train-to-nowhere'), X('dead-idols'), X('underground-empress'), X('neon-blood-riot'), R('climax-battle-1', 'The Climax'), X('akihabara-fury'), X('blade-girl'), X('chrome-fist'), X('harajuku-chainsaw'), X('roppongi-warzone'), X('shibuya-mosh-pit'), X('shinobi-girls'), X('tokaido-reload'), X('tokyo-gutter-queen'), X('black-rose'), X('molotov-kiss'), R('battle-scene-1', 'The Machine'), R('battle-scene-3', 'City Under Watch'), R('battle-scene-4', 'Skyline Raid')];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   // coverflow
@@ -313,10 +338,10 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
     cards.forEach((c, i) => {
       let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
       const a = Math.abs(d);
-      c.style.transform = `translate(-50%,-50%) translateX(${d * w * 0.42}px) translateZ(${-a * 160}px) rotateY(${-Math.sign(d) * Math.min(a, 1) * 38}deg)`;
-      c.style.opacity = a > 2 ? 0 : 1 - a * 0.25;
+      c.style.transform = `translate(-50%,-50%) translateX(${d * w * 0.3}px) translateZ(${-a * 160}px) rotateY(${-Math.sign(d) * Math.min(a, 1) * 38}deg)`;
+      c.style.opacity = a > 1 ? 0 : 1;
       c.style.zIndex = 100 - a; c.style.filter = a ? 'brightness(.55)' : 'none';
-      c.style.pointerEvents = a > 2 ? 'none' : 'auto';
+      c.style.pointerEvents = a > 1 ? 'none' : 'auto';
       c.classList.toggle('on', a === 0);
       c.setAttribute('aria-hidden', a > 2 ? 'true' : 'false');
     });
