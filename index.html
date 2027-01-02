@@ -325,6 +325,17 @@ footer{padding:40px 0;color:var(--mute);font-size:13px}
     play(cards[cur], FEATURED[cur]);
   }
   const go = (i) => { cur = (i + cards.length) % cards.length; layout(); };
+  // Turns by itself (owner, 2 Jan 2027): every 8s, so each clip gets seen. Never while the sound is on. Waits 12s after any
+  // touch, click or key; stops on hover, keyboard focus, off screen and for reduced motion.
+  const box = cf.parentNode;
+  let hold = 0, seen = false, over = false;
+  ['pointerdown', 'keydown', 'wheel', 'click'].forEach((n) => box.addEventListener(n, () => { hold = Date.now() + 12000; }, { passive: true }));
+  box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+  box.addEventListener('pointerleave', () => { over = false; });
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; }, { threshold: 0.4 }).observe(cf);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (seen && !sound && !over && !document.hidden && Date.now() > hold && !box.querySelector(':focus-visible')) go(cur + 1);
+  }, 8000);
   document.getElementById('prev').onclick = () => go(cur - 1);
   document.getElementById('next').onclick = () => go(cur + 1);
   [...dots.children].forEach((b, i) => (b.onclick = () => go(i)));
